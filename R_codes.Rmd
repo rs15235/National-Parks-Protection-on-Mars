@@ -1,0 +1,70 @@
+---
+title: "Mars"
+author: "Rajneesh Sharma"
+date: "4/14/2022"
+output: html_document
+---
+
+```{r}
+library(readxl)
+Pixel_Elevation_Mars <- read_excel("E:/GIS/Mars/Pixel_Elevation_Mars.xlsx")
+View(Pixel_Elevation_Mars)
+```
+```{r}
+xmean=mean(Pixel_Elevation_Mars$`Pixel Count`)
+
+sd=sd(Pixel_Elevation_Mars$`Pixel Count`)
+
+Pixel_Elevation_Mars$Cum_freq=cumsum(Pixel_Elevation_Mars$`Pixel Count`)
+
+x1=xmean-sd
+y1=xmean+sd
+
+x2=xmean-(2*sd)
+y2=xmean+(2*sd)
+
+x3=xmean-(3*sd)
+y3=xmean+(3*sd)
+
+x4=xmean-(4*sd)
+y4=xmean+(4*sd)
+
+
+```
+```{r}
+library(ggplot2)
+library(dplyr)
+library(hrbrthemes)
+# Load dataset from github
+
+# Plot
+  ggplot(Pixel_Elevation_Mars, aes(x=Pixel_Elevation_Mars$`Elevation in Metres...2`, y=Pixel_Elevation_Mars$`Pixel Count`)) +
+    geom_line() +
+    geom_line( color="grey") +
+    geom_point(shape=21, color="black", fill="#69b3a2", size=0.5) +
+    theme_ipsum() +
+    ggtitle("Evolution of bitcoin price")
+    
+    
+
+
+
+
+# install.packages("ggplot2")
+# install.packages("ggpmisc")
+library(ggplot2)
+library(ggpmisc)
+
+# Data
+df <- economics[economics$date > as.Date("2000-01-01"), ]
+
+ggplot(Pixel_Elevation_Mars, aes(x=Pixel_Elevation_Mars$`Elevation in Metres...2`, y=Pixel_Elevation_Mars$`Pixel Count`)) +
+  geom_line() +
+  stat_peaks(geom = "point", span = 15, color = "steelblue3", size = 2) +
+  stat_peaks(geom = "label", span = 15, color = "steelblue3", angle = 0,
+             hjust = -0.1, x.label.fmt = "%Y-%m-%d") +
+  stat_peaks(geom = "rug", span = 15, color = "blue", sides = "b")
+
+```
+
+
